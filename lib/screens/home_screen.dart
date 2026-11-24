@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
-import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,27 +21,13 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
-        title: Row(
-          children: [
-            CustomText(
-              text: 'facebook',
-              fontSize: 25.sp,
-              color: FB_PRIMARY,
-              fontFamily: 'Klavika',
-            ),
-            SizedBox(width: 12.w),
-            Flexible(
-              child: Text(
-                'Hello World, Matt Kusain',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          ],
+        title: Text(
+          _selectedIndex == 0 ? 'Kusain Social' : 'Notifications',
+          style: TextStyle(
+            fontSize: 22.sp,
+            color: FB_PRIMARY,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
       body: PageView(
