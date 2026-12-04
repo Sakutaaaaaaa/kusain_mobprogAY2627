@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '/screens/home_screen.dart';
-import '/screens/newsfeed_screen.dart';
+import 'constants.dart';
+import 'screens/home_screen.dart';
+import 'screens/newsfeed_screen.dart';
+import 'screens/notification_screen.dart';
 
-void main() => runApp(const RoblesFacebook());
+void main() => runApp(const KusainSocial());
 
-class RoblesFacebook extends StatelessWidget {
-  const RoblesFacebook({super.key});
+class KusainSocial extends StatelessWidget {
+  const KusainSocial({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,11 +19,16 @@ class RoblesFacebook extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: 'Kusain Social',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: FB_PRIMARY),
+            useMaterial3: true,
+          ),
           initialRoute: '/home',
           routes: {
-            '/newsfeed': (context) => const NewsFeedScreen(),
             '/home': (context) => const HomeScreen(),
+            '/newsfeed': (context) => const NewsFeedScreen(),
+            '/notifications': (context) => const NotificationScreen(),
           },
         );
       },

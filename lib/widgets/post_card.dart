@@ -1,21 +1,18 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
-
-  // Enhancement 1 and 2: Optional image URLs
   final String? profileImageUrl;
   final String? postImageUrl;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -27,18 +24,16 @@ class NewsFeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   late int likes;
   bool isLiked = false;
   bool showCommentField = false;
   bool showComments = false;
 
-  final TextEditingController commentController =
-      TextEditingController();
-
+  final TextEditingController commentController = TextEditingController();
   final List<String> comments = [];
 
   @override
@@ -53,7 +48,6 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     super.dispose();
   }
 
-  // Enhancement 3: Like and Unlike
   void toggleLike() {
     setState(() {
       isLiked = !isLiked;
@@ -61,10 +55,8 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     });
   }
 
-  // Enhancement 3: Submit comment
   void addComment() {
     final comment = commentController.text.trim();
-
     if (comment.isEmpty) return;
 
     setState(() {
@@ -77,7 +69,6 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     FocusScope.of(context).unfocus();
   }
 
-  // Enhancement 3: Share button
   void sharePost() {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -86,32 +77,31 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     );
   }
 
-  // Profile image with fallback avatar
   Widget buildProfileImage() {
     return CircleAvatar(
       radius: ScreenUtil().setSp(20),
-      backgroundColor: Colors.grey[300],
+      backgroundColor: FB_LIGHT_PRIMARY,
       backgroundImage: widget.profileImageUrl != null
           ? NetworkImage(widget.profileImageUrl!)
           : null,
       child: widget.profileImageUrl == null
           ? Icon(
               Icons.person,
-              color: Colors.grey[700],
+              color: FB_DARK_PRIMARY,
               size: ScreenUtil().setSp(25),
             )
           : null,
     );
   }
 
-  // Post image with placeholder fallback
   Widget buildPostImage() {
     if (widget.postImageUrl != null) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(5),
+        borderRadius: BorderRadius.circular(8),
         child: Image.network(
           widget.postImageUrl!,
           width: double.infinity,
+          height: ScreenUtil().setHeight(200),
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
             return buildImagePlaceholder();
@@ -127,19 +117,23 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     return Container(
       width: double.infinity,
       height: ScreenUtil().setHeight(180),
-      color: Colors.grey[200],
+      decoration: BoxDecoration(
+        color: FB_TEXT_COLOR_WHITE,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: FB_LIGHT_PRIMARY),
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
             Icons.image_outlined,
             size: ScreenUtil().setSp(45),
-            color: Colors.grey,
+            color: FB_SECONDARY,
           ),
           SizedBox(height: ScreenUtil().setHeight(5)),
           const Text(
             'Post image placeholder',
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: FB_DARK_PRIMARY),
           ),
         ],
       ),
@@ -149,6 +143,8 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Colors.white,
+      surfaceTintColor: Colors.white,
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
         padding: EdgeInsets.all(ScreenUtil().setSp(10)),
@@ -167,7 +163,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                       CustomText(
                         text: widget.userName,
                         fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black,
+                        color: FB_DARK_PRIMARY,
                         fontWeight: FontWeight.bold,
                       ),
                       Row(
@@ -188,7 +184,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                     ],
                   ),
                 ),
-                const Icon(Icons.more_horiz),
+                const Icon(Icons.more_horiz, color: FB_DARK_PRIMARY),
               ],
             ),
 
@@ -197,16 +193,16 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
             // Post content
             CustomText(
               text: widget.postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+              fontSize: ScreenUtil().setSp(13),
+              color: Colors.black87,
             ),
 
             SizedBox(height: ScreenUtil().setHeight(10)),
 
-            // Enhancement 2: Post image
+            // Optional post image or placeholder
             if (widget.hasImage) buildPostImage(),
 
-            SizedBox(height: ScreenUtil().setHeight(5)),
+            SizedBox(height: ScreenUtil().setHeight(8)),
 
             // Like count and comment count
             Row(
@@ -216,10 +212,10 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                   children: [
                     Icon(
                       Icons.thumb_up,
-                      color: Colors.blue,
+                      color: FB_PRIMARY,
                       size: ScreenUtil().setSp(15),
                     ),
-                    SizedBox(width: 5),
+                    const SizedBox(width: 5),
                     Text(
                       '$likes',
                       style: TextStyle(
@@ -248,18 +244,15 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 TextButton.icon(
                   onPressed: toggleLike,
                   icon: Icon(
-                    isLiked
-                        ? Icons.thumb_up
-                        : Icons.thumb_up_outlined,
-                    color: isLiked ? Colors.blue : FB_DARK_PRIMARY,
+                    isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                    color: isLiked ? FB_PRIMARY : FB_DARK_PRIMARY,
                   ),
                   label: CustomText(
                     text: 'Like',
                     fontSize: ScreenUtil().setSp(12),
-                    color: isLiked ? Colors.blue : FB_DARK_PRIMARY,
+                    color: isLiked ? FB_PRIMARY : FB_DARK_PRIMARY,
                   ),
                 ),
-
                 TextButton.icon(
                   onPressed: () {
                     setState(() {
@@ -276,7 +269,6 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                     color: FB_DARK_PRIMARY,
                   ),
                 ),
-
                 TextButton.icon(
                   onPressed: sharePost,
                   icon: const Icon(
@@ -305,7 +297,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                       horizontal: ScreenUtil().setSp(10),
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: FB_TEXT_COLOR_WHITE,
                       borderRadius: BorderRadius.circular(
                         ScreenUtil().setSp(20),
                       ),
@@ -320,9 +312,9 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                               border: InputBorder.none,
                               isDense: true,
                             ),
-                            style: TextStyle(
-                              fontSize: ScreenUtil().setSp(12),
-                            ),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              ),
                             onSubmitted: (_) => addComment(),
                           ),
                         ),
@@ -330,7 +322,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                           onPressed: addComment,
                           icon: const Icon(
                             Icons.send,
-                            color: Colors.blue,
+                            color: FB_PRIMARY,
                           ),
                         ),
                       ],
@@ -350,12 +342,10 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 });
               },
               child: CustomText(
-                text: showComments
-                    ? 'Hide comments'
-                    : 'View comments',
+                text: showComments ? 'Hide comments' : 'View comments',
                 fontSize: ScreenUtil().setSp(12),
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: FB_DARK_PRIMARY,
               ),
             ),
 
@@ -371,11 +361,11 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                     children: [
                       CircleAvatar(
                         radius: ScreenUtil().setSp(12),
-                        backgroundColor: Colors.grey[300],
+                        backgroundColor: FB_LIGHT_PRIMARY,
                         child: Icon(
                           Icons.person,
                           size: ScreenUtil().setSp(15),
-                          color: Colors.grey[700],
+                          color: FB_DARK_PRIMARY,
                         ),
                       ),
                       SizedBox(width: ScreenUtil().setWidth(8)),
@@ -385,7 +375,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                             ScreenUtil().setSp(10),
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.grey[200],
+                            color: FB_TEXT_COLOR_WHITE,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
