@@ -6,7 +6,6 @@ import '../widgets/custom_button.dart';
 import '../widgets/custom_info.dart';
 import '../widgets/post_card.dart';
 import '../widgets/custom_text.dart';
-
 import '../constants.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -17,6 +16,13 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  final String profileName = 'Matt Kusain';
+  final String profileImage =
+      'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg';
+
+  final int followers = 1000;
+  final int following = 150;
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -32,9 +38,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Container(
                     height: 200,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      image: const DecorationImage(
+                    decoration: const BoxDecoration(
+                      color: Colors.grey,
+                      image: DecorationImage(
                         image: NetworkImage(
                           'https://picsum.photos/id/1018/800/400',
                         ),
@@ -44,15 +50,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   Positioned(
                     bottom: -50,
-                    left: ScreenUtil().setWidth(20),
+                    left: 20,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        const CircleAvatar(
+                        CircleAvatar(
                           radius: 50,
-                          backgroundImage: NetworkImage(
-                            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-                          ),
+                          backgroundImage: NetworkImage(profileImage),
                         ),
                         Positioned(
                           bottom: 0,
@@ -72,66 +76,68 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: ScreenUtil().setHeight(55)),
+
+              SizedBox(height: 55.h),
+
               Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: ScreenUtil().setWidth(20),
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: 'Cyrus Rj Robles',
+                      text: profileName,
                       fontWeight: FontWeight.bold,
-                      fontSize: ScreenUtil().setSp(20),
+                      fontSize: 20.sp,
                       color: Colors.black,
                     ),
-                    SizedBox(height: ScreenUtil().setHeight(5)),
+
+                    SizedBox(height: 5.h),
+
                     Row(
                       children: [
                         CustomText(
-                          text: '1M',
-                          fontSize: ScreenUtil().setSp(15),
+                          text: followers.toString(),
+                          fontSize: 15.sp,
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
+                        SizedBox(width: 10.w),
                         CustomText(
                           text: 'followers',
-                          fontSize: ScreenUtil().setSp(15),
+                          fontSize: 15.sp,
                           color: Colors.grey,
-                          fontWeight: FontWeight.w100,
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
+                        SizedBox(width: 5.w),
                         Icon(
                           Icons.circle,
-                          size: ScreenUtil().setSp(5),
+                          size: 5.sp,
                           color: Colors.grey,
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
+                        SizedBox(width: 5.w),
                         CustomText(
-                          text: '1',
-                          fontSize: ScreenUtil().setSp(15),
+                          text: following.toString(),
+                          fontSize: 15.sp,
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
+                        SizedBox(width: 10.w),
                         CustomText(
                           text: 'following',
-                          fontSize: ScreenUtil().setSp(15),
+                          fontSize: 15.sp,
                           color: Colors.grey,
-                          fontWeight: FontWeight.w100,
                         ),
                       ],
                     ),
-                    SizedBox(height: ScreenUtil().setHeight(10)),
+
+                    SizedBox(height: 10.h),
+
                     Row(
                       children: [
                         CustomButton(
                           buttonName: 'Follow',
                           onPressed: () {},
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
+                        SizedBox(width: 10.w),
                         CustomButton(
                           buttonName: 'Message',
                           onPressed: () {},
@@ -142,35 +148,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ],
                 ),
               ),
-              SizedBox(height: ScreenUtil().setHeight(10)),
+
+              SizedBox(height: 10.h),
+
               TabBar(
                 indicatorColor: FB_DARK_PRIMARY,
                 tabs: [
                   Tab(
                     child: CustomText(
                       text: 'Posts',
-                      fontSize: ScreenUtil().setSp(15),
+                      fontSize: 15.sp,
                       color: Colors.black,
                     ),
                   ),
                   Tab(
                     child: CustomText(
                       text: 'About',
-                      fontSize: ScreenUtil().setSp(15),
+                      fontSize: 15.sp,
                       color: Colors.black,
                     ),
                   ),
                   Tab(
                     child: CustomText(
                       text: 'Photos',
-                      fontSize: ScreenUtil().setSp(15),
+                      fontSize: 15.sp,
                       color: Colors.black,
                     ),
                   ),
                 ],
               ),
+
               SizedBox(
-                height: ScreenUtil().setHeight(2000),
+                height: 2000.h,
                 child: TabBarView(
                   children: [
                     _posts(),
@@ -186,46 +195,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  // Enhancement 3: Reuse PostCard for profile posts.
+  Widget _posts() {
+    return Column(
+      children: [
+        PostCard(
+          userName: profileName,
+          postContent: 'Kamusta!',
+          numOfLikes: 100,
+          date: 'October 11',
+          profileImageUrl: profileImage,
+        ),
 
-Widget _posts() {
-  return Column(
-    children: [
-      // Post without an image
-      PostCard(
-        userName: 'Cyrus Rj Robles',
-        postContent: 'Kamusta',
-        numOfLikes: 100,
-        date: 'October 11',
-        profileImageUrl:
-            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-      ),
+        PostCard(
+          userName: profileName,
+          postContent: 'Exploring Flutter network images and custom widgets!',
+          numOfLikes: 100,
+          date: 'October 11',
+          hasImage: true,
+          postImageUrl: 'https://picsum.photos/id/237/600/400',
+          profileImageUrl: profileImage,
+        ),
 
-      // Post with a network image
-      PostCard(
-        userName: 'Cyrus Rj Robles',
-        postContent: 'Exploring Flutter network images and custom widgets!',
-        numOfLikes: 100,
-        date: 'October 11',
-        hasImage: true,
-        postImageUrl: 'https://picsum.photos/id/237/600/400',
-        profileImageUrl:
-            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-      ),
+        PostCard(
+          userName: profileName,
+          postContent: 'Testing local asset image in PostCard.',
+          numOfLikes: 100,
+          date: 'October 11',
+          hasImage: true,
+          postImageUrl: 'assets/images/owl.jpg',
+          profileImageUrl: profileImage,
+        ),
+      ],
+    );
+  }
 
-      // Post with a local asset image
-      PostCard(
-        userName: 'Cyrus Rj Robles',
-        postContent: 'Testing local asset image in PostCard.',
-        numOfLikes: 100,
-        date: 'October 11',
-        hasImage: true,
-        postImageUrl: 'assets/images/owl.jpg',
-      ),
-    ],
-  );
-}
-
-
+  // Enhancement 4: About tab.
   Widget _about() {
     return Column(
       children: [
@@ -235,25 +240,28 @@ Widget _posts() {
           description: 'Description',
           imageUrl: 'https://picsum.photos/id/1062/200/200',
         ),
+
         CustomInfo(
           name: 'Graduated',
           post: 'National University',
           description: 'BSIT MWA',
           imageUrl: 'assets/images/NUCCITLogo_Black.png',
         ),
+
         CustomInfo(
           name: 'In a relationship',
           post: 'Manila',
           description: 'Since 2001',
           icon: Icon(
             Icons.favorite,
-            size: ScreenUtil().setSp(35),
+            size: 35.sp,
           ),
         ),
       ],
     );
   }
 
+  // Enhancement 5: Photos tab using GridView.
   Widget _photos() {
     return GridView.count(
       primary: false,
@@ -261,38 +269,22 @@ Widget _posts() {
       crossAxisSpacing: 10,
       mainAxisSpacing: 10,
       crossAxisCount: 2,
-      children: <Widget>[
+      children: [
         Image.network(
           'https://picsum.photos/id/237/400/400',
           fit: BoxFit.cover,
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/id/1025/400/400',
-            fit: BoxFit.cover,
-          ),
+        Image.network(
+          'https://picsum.photos/id/1025/400/400',
+          fit: BoxFit.cover,
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.teal[200],
-            image: const DecorationImage(
-              image: NetworkImage(
-                'https://picsum.photos/id/1074/400/400',
-              ),
-              fit: BoxFit.cover,
-            ),
-          ),
+        Image.network(
+          'https://picsum.photos/id/1074/400/400',
+          fit: BoxFit.cover,
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
-          child: Image.network(
-            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-            fit: BoxFit.cover,
-          ),
+        Image.network(
+          'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
+          fit: BoxFit.cover,
         ),
       ],
     );

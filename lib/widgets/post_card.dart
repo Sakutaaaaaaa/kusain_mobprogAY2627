@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
@@ -33,7 +34,9 @@ class _PostCardState extends State<PostCard> {
   bool showCommentField = false;
   bool showComments = false;
 
-  final TextEditingController commentController = TextEditingController();
+  final TextEditingController commentController =
+      TextEditingController();
+
   final List<String> comments = [];
 
   @override
@@ -48,6 +51,7 @@ class _PostCardState extends State<PostCard> {
     super.dispose();
   }
 
+  // Like button functionality
   void toggleLike() {
     setState(() {
       isLiked = !isLiked;
@@ -55,8 +59,10 @@ class _PostCardState extends State<PostCard> {
     });
   }
 
+  // Add comment functionality
   void addComment() {
     final comment = commentController.text.trim();
+
     if (comment.isEmpty) return;
 
     setState(() {
@@ -69,6 +75,7 @@ class _PostCardState extends State<PostCard> {
     FocusScope.of(context).unfocus();
   }
 
+  // Share button functionality
   void sharePost() {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -77,46 +84,66 @@ class _PostCardState extends State<PostCard> {
     );
   }
 
-  Widget buildProfileImage() {
+  // Default profile image
+  Widget buildDefaultProfileImage() {
     return CircleAvatar(
-      radius: ScreenUtil().setSp(20),
+      radius: 20.r,
       backgroundColor: FB_LIGHT_PRIMARY,
-      backgroundImage: widget.profileImageUrl != null
-          ? NetworkImage(widget.profileImageUrl!)
-          : null,
-      child: widget.profileImageUrl == null
-          ? Icon(
-              Icons.person,
-              color: FB_DARK_PRIMARY,
-              size: ScreenUtil().setSp(25),
-            )
-          : null,
+      child: Icon(
+        Icons.person,
+        color: FB_DARK_PRIMARY,
+        size: 25.sp,
+      ),
     );
   }
 
-  Widget buildPostImage() {
-    if (widget.postImageUrl != null) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Image.network(
-          widget.postImageUrl!,
-          width: double.infinity,
-          height: ScreenUtil().setHeight(200),
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return buildImagePlaceholder();
-          },
-        ),
-      );
+  // Network or asset profile image
+  Widget buildProfileImage() {
+    if (widget.profileImageUrl == null ||
+        widget.profileImageUrl!.isEmpty) {
+      return buildDefaultProfileImage();
     }
 
-    return buildImagePlaceholder();
+    return CircleAvatar(
+      radius: 20.r,
+      backgroundColor: FB_LIGHT_PRIMARY,
+      child: ClipOval(
+        child: widget.profileImageUrl!.startsWith('http')
+            ? Image.network(
+                widget.profileImageUrl!,
+                width: 40.w,
+                height: 40.h,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(
+                    Icons.person,
+                    color: FB_DARK_PRIMARY,
+                    size: 25.sp,
+                  );
+                },
+              )
+            : Image.asset(
+                widget.profileImageUrl!,
+                width: 40.w,
+                height: 40.h,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(
+                    Icons.person,
+                    color: FB_DARK_PRIMARY,
+                    size: 25.sp,
+                  );
+                },
+              ),
+      ),
+    );
   }
 
+  // Default post image placeholder
   Widget buildImagePlaceholder() {
     return Container(
       width: double.infinity,
-      height: ScreenUtil().setHeight(180),
+      height: 180.h,
       decoration: BoxDecoration(
         color: FB_TEXT_COLOR_WHITE,
         borderRadius: BorderRadius.circular(8),
@@ -127,10 +154,10 @@ class _PostCardState extends State<PostCard> {
         children: [
           Icon(
             Icons.image_outlined,
-            size: ScreenUtil().setSp(45),
+            size: 45.sp,
             color: FB_SECONDARY,
           ),
-          SizedBox(height: ScreenUtil().setHeight(5)),
+          SizedBox(height: 5.h),
           const Text(
             'Post image placeholder',
             style: TextStyle(color: FB_DARK_PRIMARY),
@@ -140,14 +167,45 @@ class _PostCardState extends State<PostCard> {
     );
   }
 
+  // Network or asset post image
+  Widget buildPostImage() {
+    if (widget.postImageUrl == null ||
+        widget.postImageUrl!.isEmpty) {
+      return buildImagePlaceholder();
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: widget.postImageUrl!.startsWith('http')
+          ? Image.network(
+              widget.postImageUrl!,
+              width: double.infinity,
+              height: 200.h,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return buildImagePlaceholder();
+              },
+            )
+          : Image.asset(
+              widget.postImageUrl!,
+              width: double.infinity,
+              height: 200.h,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return buildImagePlaceholder();
+              },
+            ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
       color: Colors.white,
       surfaceTintColor: Colors.white,
-      margin: EdgeInsets.all(ScreenUtil().setSp(10)),
+      margin: EdgeInsets.all(10.r),
       child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+        padding: EdgeInsets.all(10.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -155,14 +213,14 @@ class _PostCardState extends State<PostCard> {
             Row(
               children: [
                 buildProfileImage(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
+                SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
                         text: widget.userName,
-                        fontSize: ScreenUtil().setSp(15),
+                        fontSize: 15.sp,
                         color: FB_DARK_PRIMARY,
                         fontWeight: FontWeight.bold,
                       ),
@@ -170,39 +228,42 @@ class _PostCardState extends State<PostCard> {
                         children: [
                           CustomText(
                             text: widget.date,
-                            fontSize: ScreenUtil().setSp(12),
+                            fontSize: 12.sp,
                             color: Colors.grey,
                           ),
-                          SizedBox(width: ScreenUtil().setWidth(3)),
+                          SizedBox(width: 3.w),
                           Icon(
                             Icons.public,
                             color: Colors.grey,
-                            size: ScreenUtil().setSp(15),
+                            size: 15.sp,
                           ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.more_horiz, color: FB_DARK_PRIMARY),
+                const Icon(
+                  Icons.more_horiz,
+                  color: FB_DARK_PRIMARY,
+                ),
               ],
             ),
 
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(height: 10.h),
 
             // Post content
             CustomText(
               text: widget.postContent,
-              fontSize: ScreenUtil().setSp(13),
+              fontSize: 13.sp,
               color: Colors.black87,
             ),
 
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(height: 10.h),
 
-            // Optional post image or placeholder
+            // Optional post image
             if (widget.hasImage) buildPostImage(),
 
-            SizedBox(height: ScreenUtil().setHeight(8)),
+            SizedBox(height: 8.h),
 
             // Like count and comment count
             Row(
@@ -213,13 +274,13 @@ class _PostCardState extends State<PostCard> {
                     Icon(
                       Icons.thumb_up,
                       color: FB_PRIMARY,
-                      size: ScreenUtil().setSp(15),
+                      size: 15.sp,
                     ),
                     const SizedBox(width: 5),
                     Text(
                       '$likes',
                       style: TextStyle(
-                        fontSize: ScreenUtil().setSp(12),
+                        fontSize: 12.sp,
                         color: Colors.grey[700],
                       ),
                     ),
@@ -228,7 +289,7 @@ class _PostCardState extends State<PostCard> {
                 Text(
                   '${comments.length} Comments',
                   style: TextStyle(
-                    fontSize: ScreenUtil().setSp(12),
+                    fontSize: 12.sp,
                     color: Colors.grey[700],
                   ),
                 ),
@@ -244,12 +305,14 @@ class _PostCardState extends State<PostCard> {
                 TextButton.icon(
                   onPressed: toggleLike,
                   icon: Icon(
-                    isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                    isLiked
+                        ? Icons.thumb_up
+                        : Icons.thumb_up_outlined,
                     color: isLiked ? FB_PRIMARY : FB_DARK_PRIMARY,
                   ),
                   label: CustomText(
                     text: 'Like',
-                    fontSize: ScreenUtil().setSp(12),
+                    fontSize: 12.sp,
                     color: isLiked ? FB_PRIMARY : FB_DARK_PRIMARY,
                   ),
                 ),
@@ -265,7 +328,7 @@ class _PostCardState extends State<PostCard> {
                   ),
                   label: CustomText(
                     text: 'Comment',
-                    fontSize: ScreenUtil().setSp(12),
+                    fontSize: 12.sp,
                     color: FB_DARK_PRIMARY,
                   ),
                 ),
@@ -277,7 +340,7 @@ class _PostCardState extends State<PostCard> {
                   ),
                   label: CustomText(
                     text: 'Share',
-                    fontSize: ScreenUtil().setSp(12),
+                    fontSize: 12.sp,
                     color: FB_DARK_PRIMARY,
                   ),
                 ),
@@ -287,52 +350,51 @@ class _PostCardState extends State<PostCard> {
             const Divider(),
 
             // Comment input
-            Row(
-              children: [
-                buildProfileImage(),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: ScreenUtil().setSp(10),
-                    ),
-                    decoration: BoxDecoration(
-                      color: FB_TEXT_COLOR_WHITE,
-                      borderRadius: BorderRadius.circular(
-                        ScreenUtil().setSp(20),
+            if (showCommentField)
+              Row(
+                children: [
+                  buildProfileImage(),
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                      ),
+                      decoration: BoxDecoration(
+                        color: FB_TEXT_COLOR_WHITE,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: commentController,
+                              decoration: const InputDecoration(
+                                hintText: 'Write a comment...',
+                                border: InputBorder.none,
+                                isDense: true,
+                              ),
+                              style: const TextStyle(
+                                fontSize: 12,
+                              ),
+                              onSubmitted: (_) => addComment(),
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: addComment,
+                            icon: const Icon(
+                              Icons.send,
+                              color: FB_PRIMARY,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: commentController,
-                            decoration: const InputDecoration(
-                              hintText: 'Write a comment...',
-                              border: InputBorder.none,
-                              isDense: true,
-                            ),
-                            style: const TextStyle(
-                              fontSize: 12,
-                              ),
-                            onSubmitted: (_) => addComment(),
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: addComment,
-                          icon: const Icon(
-                            Icons.send,
-                            color: FB_PRIMARY,
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
 
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            SizedBox(height: 10.h),
 
             // View comments
             GestureDetector(
@@ -342,8 +404,10 @@ class _PostCardState extends State<PostCard> {
                 });
               },
               child: CustomText(
-                text: showComments ? 'Hide comments' : 'View comments',
-                fontSize: ScreenUtil().setSp(12),
+                text: showComments
+                    ? 'Hide comments'
+                    : 'View comments',
+                fontSize: 12.sp,
                 fontWeight: FontWeight.bold,
                 color: FB_DARK_PRIMARY,
               ),
@@ -353,27 +417,23 @@ class _PostCardState extends State<PostCard> {
             if (showComments)
               ...comments.map(
                 (comment) => Padding(
-                  padding: EdgeInsets.only(
-                    top: ScreenUtil().setHeight(8),
-                  ),
+                  padding: EdgeInsets.only(top: 8.h),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CircleAvatar(
-                        radius: ScreenUtil().setSp(12),
+                        radius: 12.r,
                         backgroundColor: FB_LIGHT_PRIMARY,
                         child: Icon(
                           Icons.person,
-                          size: ScreenUtil().setSp(15),
+                          size: 15.sp,
                           color: FB_DARK_PRIMARY,
                         ),
                       ),
-                      SizedBox(width: ScreenUtil().setWidth(8)),
+                      SizedBox(width: 8.w),
                       Expanded(
                         child: Container(
-                          padding: EdgeInsets.all(
-                            ScreenUtil().setSp(10),
-                          ),
+                          padding: EdgeInsets.all(10.r),
                           decoration: BoxDecoration(
                             color: FB_TEXT_COLOR_WHITE,
                             borderRadius: BorderRadius.circular(10),
@@ -381,7 +441,7 @@ class _PostCardState extends State<PostCard> {
                           child: Text(
                             comment,
                             style: TextStyle(
-                              fontSize: ScreenUtil().setSp(12),
+                              fontSize: 12.sp,
                             ),
                           ),
                         ),

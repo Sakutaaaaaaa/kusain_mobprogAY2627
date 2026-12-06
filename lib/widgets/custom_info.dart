@@ -22,6 +22,20 @@ class CustomInfo extends StatelessWidget {
   final String? imageUrl;
   final Icon? icon;
 
+  // Default profile picture when no image is available.
+  Widget buildDefaultImage() {
+    return CircleAvatar(
+      radius: ScreenUtil().setSp(24),
+      backgroundColor: FB_LIGHT_PRIMARY,
+      child: Icon(
+        Icons.person,
+        size: ScreenUtil().setSp(28),
+        color: FB_DARK_PRIMARY,
+      ),
+    );
+  }
+
+  // Supports network images, asset images, and empty values.
   Widget buildLeading() {
     if (icon != null) {
       return SizedBox(
@@ -31,43 +45,33 @@ class CustomInfo extends StatelessWidget {
       );
     }
 
-    if (imageUrl != null && imageUrl!.isNotEmpty) {
-      if (imageUrl!.startsWith('http')) {
-        return CircleAvatar(
-          radius: ScreenUtil().setSp(24),
-          backgroundColor: FB_LIGHT_PRIMARY,
-          backgroundImage: NetworkImage(imageUrl!),
-        );
-      } else {
-        return CircleAvatar(
-          radius: ScreenUtil().setSp(24),
-          backgroundColor: FB_LIGHT_PRIMARY,
-          child: ClipOval(
-            child: Image.asset(
-              imageUrl!,
-              width: ScreenUtil().setSp(48),
-              height: ScreenUtil().setSp(48),
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Icon(
-                  Icons.person,
-                  color: FB_DARK_PRIMARY,
-                  size: ScreenUtil().setSp(28),
-                );
-              },
-            ),
-          ),
-        );
-      }
+    if (imageUrl == null || imageUrl!.isEmpty) {
+      return buildDefaultImage();
     }
 
     return CircleAvatar(
       radius: ScreenUtil().setSp(24),
       backgroundColor: FB_LIGHT_PRIMARY,
-      child: Icon(
-        Icons.person,
-        size: ScreenUtil().setSp(28),
-        color: FB_DARK_PRIMARY,
+      child: ClipOval(
+        child: imageUrl!.startsWith('http')
+            ? Image.network(
+                imageUrl!,
+                width: ScreenUtil().setWidth(48),
+                height: ScreenUtil().setHeight(48),
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return buildDefaultImage();
+                },
+              )
+            : Image.asset(
+                imageUrl!,
+                width: ScreenUtil().setWidth(48),
+                height: ScreenUtil().setHeight(48),
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return buildDefaultImage();
+                },
+              ),
       ),
     );
   }
@@ -83,7 +87,9 @@ class CustomInfo extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           buildLeading(),
+
           SizedBox(width: ScreenUtil().setWidth(12)),
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,18 +100,22 @@ class CustomInfo extends StatelessWidget {
                   color: FB_DARK_PRIMARY,
                   fontWeight: FontWeight.w800,
                 ),
+
                 SizedBox(height: ScreenUtil().setHeight(2)),
+
                 CustomText(
                   text: 'Posted: $post',
                   fontSize: ScreenUtil().setSp(13),
                   color: Colors.black87,
                 ),
+
                 CustomText(
                   text: description,
                   fontSize: ScreenUtil().setSp(12),
                   color: Colors.grey[700]!,
                   fontStyle: FontStyle.italic,
                 ),
+
                 if (date.isNotEmpty) ...[
                   SizedBox(height: ScreenUtil().setHeight(2)),
                   CustomText(
@@ -117,8 +127,13 @@ class CustomInfo extends StatelessWidget {
               ],
             ),
           ),
+
           SizedBox(width: ScreenUtil().setWidth(8)),
-          const Icon(Icons.more_horiz, color: FB_DARK_PRIMARY),
+
+          const Icon(
+            Icons.more_horiz,
+            color: FB_DARK_PRIMARY,
+          ),
         ],
       ),
     );

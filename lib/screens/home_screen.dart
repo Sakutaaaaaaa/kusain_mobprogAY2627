@@ -21,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'Kusain Social',
     'Notifications',
     'Friends',
-    'Profile',
+    'Matt Kusain',
   ];
 
   @override

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../widgets/post_card.dart';
 
@@ -5,6 +6,7 @@ class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
 
   static const _posts = [
+    // Network profile image and network post image
     _PostItem(
       userName: 'Jerome Tugadi',
       postContent: 'Angas ng bagong setup ngayon!',
@@ -14,23 +16,28 @@ class NewsFeedScreen extends StatelessWidget {
       profileImageUrl: 'https://i.pravatar.cc/150?img=11',
       postImageUrl: 'https://picsum.photos/seed/jerome/600/400',
     ),
+
+    // Local asset profile image and network post image
     _PostItem(
       userName: 'Matt Kusain',
       postContent: 'Finally wrapped up our Flutter lab enhancements!',
       numOfLikes: 200,
       date: 'November 21',
       hasImage: true,
-      profileImageUrl: 'https://i.pravatar.cc/150?img=12',
+      profileImageUrl: 'assets/images/owl.jpg',
       postImageUrl: 'https://picsum.photos/seed/matt/600/400',
     ),
+
+    // Empty profile image to test fallback
     _PostItem(
       userName: 'Katelyn Urbano',
       postContent: 'Good morning everyone! Hope you have a productive week.',
       numOfLikes: 45,
       date: 'November 21',
       hasImage: false,
-      profileImageUrl: 'https://i.pravatar.cc/150?img=5',
+      profileImageUrl: '',
     ),
+
     _PostItem(
       userName: 'John Mark',
       postContent: 'Enjoying my day with some good coffee and coding.',
@@ -40,6 +47,7 @@ class NewsFeedScreen extends StatelessWidget {
       profileImageUrl: 'https://i.pravatar.cc/150?img=13',
       postImageUrl: 'https://picsum.photos/seed/john/600/400',
     ),
+
     _PostItem(
       userName: 'Aira Jane',
       postContent: 'Keep going, you are doing great.',
@@ -48,6 +56,7 @@ class NewsFeedScreen extends StatelessWidget {
       hasImage: false,
       profileImageUrl: 'https://i.pravatar.cc/150?img=9',
     ),
+
     _PostItem(
       userName: 'Christian Reyes',
       postContent: 'Weekend vibes! Uploading photos soon.',
@@ -57,6 +66,7 @@ class NewsFeedScreen extends StatelessWidget {
       profileImageUrl: 'https://i.pravatar.cc/150?img=14',
       postImageUrl: 'https://picsum.photos/seed/christian/600/400',
     ),
+
     _PostItem(
       userName: 'Angela Cruz',
       postContent: 'Finally finished my project ahead of the deadline!',
@@ -65,6 +75,7 @@ class NewsFeedScreen extends StatelessWidget {
       hasImage: false,
       profileImageUrl: 'https://i.pravatar.cc/150?img=20',
     ),
+
     _PostItem(
       userName: 'Mark Santos',
       postContent: 'Nothing beats good food after a long day.',
@@ -74,6 +85,7 @@ class NewsFeedScreen extends StatelessWidget {
       profileImageUrl: 'https://i.pravatar.cc/150?img=15',
       postImageUrl: 'https://picsum.photos/seed/mark/600/400',
     ),
+
     _PostItem(
       userName: 'Nicole Garcia',
       postContent: 'Stay positive and take breaks when you need them!',
@@ -82,6 +94,7 @@ class NewsFeedScreen extends StatelessWidget {
       hasImage: false,
       profileImageUrl: 'https://i.pravatar.cc/150?img=24',
     ),
+
     _PostItem(
       userName: 'David Lim',
       postContent: 'Another day, another opportunity to build something cool.',
@@ -99,6 +112,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
+
         return PostCard(
           userName: post.userName,
           postContent: post.postContent,
