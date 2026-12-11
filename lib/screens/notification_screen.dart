@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../widgets/custom_info.dart' as notif;
 
@@ -187,13 +187,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
         itemBuilder: (context, index) {
           final item = _notifications[index];
 
-          return notif.CustomInfo(
+          return notif.CustomInformation(
             name: item.name,
             post: item.post,
             description: item.description,
             date: item.date,
             imageUrl: item.imageUrl,
-          );
+            profileImageUrl: item.imageUrl,
+            numOfLikes: 0,
+            );
         },
       ),
     );

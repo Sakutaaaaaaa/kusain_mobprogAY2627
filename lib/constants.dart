@@ -1,6 +1,6 @@
 // ignore_for_file: constant_identifier_names
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const Color FB_PRIMARY = Color(0xFFD81B60);
 const Color FB_SECONDARY = Color(0xFFAD1457);

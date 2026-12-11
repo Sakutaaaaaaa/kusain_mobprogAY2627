@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../widgets/custom_button.dart';
@@ -230,36 +230,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Enhancement 4: About tab.
-  Widget _about() {
-    return Column(
-      children: [
-        CustomInfo(
-          name: 'Works',
-          post: 'Krusty Crab',
-          description: 'Description',
-          imageUrl: 'https://picsum.photos/id/1062/200/200',
-        ),
+  
+// Enhancement 4: About tab.
+Widget _about() {
+  return Column(
+    children: [
+      CustomInformation(
+        name: 'Works',
+        post: 'Krusty Crab',
+        description: 'Description',
+        date: '',
+        numOfLikes: 0,
+        imageUrl: 'https://picsum.photos/id/1062/200/200',
+      ),
 
-        CustomInfo(
-          name: 'Graduated',
-          post: 'National University',
-          description: 'BSIT MWA',
-          imageUrl: 'assets/images/NUCCITLogo_Black.png',
-        ),
+      CustomInformation(
+        name: 'Graduated',
+        post: 'National University',
+        description: 'BSIT MWA',
+        date: '',
+        numOfLikes: 0,
+        imageUrl: 'assets/images/NUCCITLogo_Black.png',
+      ),
 
-        CustomInfo(
-          name: 'In a relationship',
-          post: 'Manila',
-          description: 'Since 2001',
-          icon: Icon(
-            Icons.favorite,
-            size: 35.sp,
-          ),
+      CustomInformation(
+        name: 'In a relationship',
+        post: 'Manila',
+        description: 'Since 2001',
+        date: '',
+        numOfLikes: 0,
+        icon: Icon(
+          Icons.favorite,
+          size: 35.sp,
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
+}
+
 
   // Enhancement 5: Photos tab using GridView.
   Widget _photos() {
